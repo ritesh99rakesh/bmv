@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Love Story ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #e63946;
+      --rose-soft: #ff6b6b;
+      --blush: #ffb5c2;
+      --cream: #fff5f5;
+      --deep: #1a1a2e;
+      --gold: #ffd700;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: var(--cream);
+    }
+
+    /* Animated Stars Background */
+    .stars-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Floating Hearts */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 20px;
+      animation: floatHeart linear infinite;
+      opacity: 0.6;
+      filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.5));
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.5);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-100px) rotate(720deg) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* Main Container */
+    .scene-container {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Scenes */
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .scene.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .scene.exit {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+
+    /* Scene Content */
+    .scene-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, var(--blush), var(--rose-soft), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+      text-shadow: none;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.3); }
+    }
+
+    .quote-box {
+      max-width: 600px;
+      text-align: center;
+      margin: 20px 0 40px;
+    }
+
+    .quote {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      line-height: 1.8;
+      color: var(--blush);
+      font-weight: 500;
+      opacity: 0;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .typewriter {
+      display: inline;
+      border-right: 3px solid var(--rose-soft);
+      animation: blink 0.8s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* Interactive Elements */
+    .love-button {
+      position: relative;
+      padding: 18px 50px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, var(--rose), var(--rose-soft));
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow:
+        0 10px 40px rgba(230, 57, 70, 0.4),
+        0 0 0 0 rgba(255, 107, 107, 0.4);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 10px 40px rgba(230, 57, 70, 0.4), 0 0 0 0 rgba(255, 107, 107, 0.4); }
+      50% { box-shadow: 0 10px 40px rgba(230, 57, 70, 0.4), 0 0 0 15px rgba(255, 107, 107, 0); }
+    }
+
+    .love-button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 20px 60px rgba(230, 57, 70, 0.5);
+    }
+
+    .love-button:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .love-button::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+
+    .love-button:hover::before {
+      transform: translateX(100%);
+    }
+
+    /* Progress Indicator */
+    .progress-dots {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 181, 194, 0.3);
+      border: 2px solid var(--blush);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--rose-soft);
+      transform: scale(1.2);
+      box-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
+    }
+
+    .dot.completed {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Heart Emoji Animation */
+    .big-heart {
+      font-size: clamp(80px, 20vw, 150px);
+      animation: heartBeat 1.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 30px rgba(255, 107, 107, 0.6));
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.15); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.15); }
+      70% { transform: scale(1); }
+    }
+
+    /* Final Scene Special Styles */
+    .final-scene .scene-title {
+      font-size: clamp(2rem, 7vw, 4rem);
+    }
+
+    .response-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .yes-button {
+      background: linear-gradient(135deg, #2ed573, #7bed9f);
+      box-shadow: 0 10px 40px rgba(46, 213, 115, 0.4);
+      animation: yesGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes yesGlow {
+      0%, 100% { box-shadow: 0 10px 40px rgba(46, 213, 115, 0.4), 0 0 0 0 rgba(46, 213, 115, 0.4); }
+      50% { box-shadow: 0 10px 40px rgba(46, 213, 115, 0.4), 0 0 0 20px rgba(46, 213, 115, 0); }
+    }
+
+    .yes-button:hover {
+      box-shadow: 0 20px 60px rgba(46, 213, 115, 0.5);
+    }
+
+    .no-button {
+      background: linear-gradient(135deg, #636e72, #b2bec3);
+      box-shadow: 0 10px 40px rgba(99, 110, 114, 0.3);
+      animation: none;
+      font-size: 0.9rem;
+      padding: 12px 30px;
+      transition: all 0.3s ease;
+    }
+
+    /* Celebration Effects */
+    .celebration {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      display: none;
+    }
+
+    .celebration.active {
+      display: block;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      animation: confettiFall 3s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Success Message */
+    .success-message {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      z-index: 2000;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .success-message.active {
+      display: flex;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .success-hearts {
+      font-size: 100px;
+      margin-bottom: 30px;
+      animation: successBounce 1s ease-out;
+    }
+
+    @keyframes successBounce {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .success-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      color: var(--blush);
+      margin-bottom: 20px;
+    }
+
+    .success-subtext {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: rgba(255, 181, 194, 0.8);
+      max-width: 500px;
+      line-height: 1.8;
+    }
+
+    /* Sparkle Effect */
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkle 0.6s ease-out forwards;
+    }
+
+    @keyframes sparkle {
+      0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+    /* Quote carousel animation */
+    .quote-carousel {
+      position: relative;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 700px;
+      width: 100%;
+      margin: 20px 0 40px;
+    }
+
+    .carousel-quote {
+      position: absolute;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+      text-align: center;
+      padding: 0 20px;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      line-height: 1.8;
+      color: var(--blush);
+      font-weight: 500;
+    }
+
+    .carousel-quote.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Romantic image placeholder */
+    .romantic-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Skip hint */
+    .skip-hint {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      font-size: 0.9rem;
+      color: rgba(255, 181, 194, 0.5);
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <!-- Stars Background -->
+  <div class="stars-container" id="stars"></div>
+
+  <!-- Floating Hearts -->
+  <div class="hearts-container" id="hearts"></div>
+
+  <!-- Celebration Container -->
+  <div class="celebration" id="celebration"></div>
+
+  <!-- Main Scenes -->
+  <div class="scene-container">
+
+    <!-- Scene 1: Opening -->
+    <div class="scene active" id="scene1">
+      <div class="big-heart">💖</div>
+      <h1 class="scene-title">Hey You...</h1>
+      <div class="quote-box">
+        <p class="quote">I have something special to tell you.<br>Are you ready for a little adventure?</p>
+      </div>
+      <button class="love-button" onclick="nextScene()">Begin Our Story ✨</button>
+    </div>
+
+    <!-- Scene 2: First Memory -->
+    <div class="scene" id="scene2">
+      <div class="romantic-icon">🌟</div>
+      <h1 class="scene-title">Remember When...</h1>
+      <div class="quote-box">
+        <p class="quote">"Every moment with you feels like a beautiful dream I never want to wake up from."</p>
+      </div>
+      <button class="love-button" onclick="nextScene()">Continue 💫</button>
+    </div>
+
+    <!-- Scene 3: Quote Carousel -->
+    <div class="scene" id="scene3">
+      <div class="romantic-icon">💕</div>
+      <h1 class="scene-title">What You Mean To Me</h1>
+      <div class="quote-carousel">
+        <p class="carousel-quote active">"You are my today and all of my tomorrows."</p>
+        <p class="carousel-quote">"In a sea of people, my eyes will always search for you."</p>
+        <p class="carousel-quote">"You're the reason I look down at my phone and smile."</p>
+        <p class="carousel-quote">"Every love song makes sense when I think of you."</p>
+      </div>
+      <button class="love-button" onclick="nextScene()">Keep Going 💝</button>
+    </div>
+
+    <!-- Scene 4: Reasons -->
+    <div class="scene" id="scene4">
+      <div class="romantic-icon">✨</div>
+      <h1 class="scene-title">Reasons I Love You</h1>
+      <div class="quote-box">
+        <p class="quote" id="typewriter-text"></p>
+      </div>
+      <button class="love-button" onclick="nextScene()">Almost There 🌹</button>
+    </div>
+
+    <!-- Scene 5: The Big Question -->
+    <div class="scene final-scene" id="scene5">
+      <div class="big-heart">💘</div>
+      <h1 class="scene-title">The Big Question...</h1>
+      <div class="quote-box">
+        <!-- <p class="quote" style="animation-delay: 0.3s;">"You make every day feel like Valentine's Day."</p> -->
+        <p class="quote" style="animation-delay: 0.3s;">"For the girl who doesn't believe in Valentine's Day."</p>
+      </div>
+      <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 5vw, 2.5rem); color: var(--gold); margin: 20px 0;">
+        Will You Be My Valentine? 💖
+      </h2>
+      <div class="response-buttons">
+        <button class="love-button yes-button" onclick="sayYes()">YES! 💕</button>
+        <button class="love-button no-button" id="noBtn" onmouseover="dodgeButton(this)" onclick="tryAgain()">No...</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress Dots -->
+  <div class="progress-dots">
+    <div class="dot active" data-scene="1"></div>
+    <div class="dot" data-scene="2"></div>
+    <div class="dot" data-scene="3"></div>
+    <div class="dot" data-scene="4"></div>
+    <div class="dot" data-scene="5"></div>
+  </div>
+
+  <!-- Success Message -->
+  <div class="success-message" id="successMessage">
+    <div class="success-hearts">💖💍💖</div>
+    <h1 class="success-text">You Made Me The Happiest Person!</h1>
+    <p class="success-subtext">
+      "I promise to love you, to make you laugh, to be your best friend,
+      and to always save you the last slice of pizza."<br><br>
+      ~ Forever Yours 💕
+    </p>
+  </div>
+
+  <script>
+    let currentScene = 1;
+    const totalScenes = 5;
+    let quoteInterval;
+    let typewriterTimeout;
+
+    // Create stars
+    function createStars() {
+      const container = document.getElementById('stars');
+      for (let i = 0; i < 150; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 2 + 's';
+        star.style.animationDuration = (1.5 + Math.random() * 1) + 's';
+        container.appendChild(star);
+      }
+    }
+
+    // Create floating hearts
+    function createFloatingHearts() {
+      const container = document.getElementById('hearts');
+      const heartTypes = ['💖', '💕', '💗', '💓', '💘', '💝', '❤️', '💞'];
+
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+        heart.style.animationDuration = (8 + Math.random() * 6) + 's';
+        container.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 14000);
+      }, 800);
+    }
+
+    // Scene transition
+    function nextScene() {
+      if (currentScene >= totalScenes) return;
+
+      createSparkleEffect();
+
+      const current = document.getElementById('scene' + currentScene);
+      const next = document.getElementById('scene' + (currentScene + 1));
+
+      current.classList.remove('active');
+      current.classList.add('exit');
+
+      setTimeout(() => {
+        current.classList.remove('exit');
+        next.classList.add('active');
+        updateProgressDots();
+
+        // Special scene handlers
+        if (currentScene + 1 === 3) {
+          startQuoteCarousel();
+        }
+        if (currentScene + 1 === 4) {
+          startTypewriter();
+        }
+      }, 400);
+
+      currentScene++;
+    }
+
+    // Update progress dots
+    function updateProgressDots() {
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((dot, index) => {
+        dot.classList.remove('active', 'completed');
+        if (index < currentScene - 1) {
+          dot.classList.add('completed');
+        } else if (index === currentScene - 1) {
+          dot.classList.add('active');
+        }
+      });
+    }
+
+    // Quote carousel for scene 3
+    function startQuoteCarousel() {
+      const quotes = document.querySelectorAll('.carousel-quote');
+      let currentQuote = 0;
+
+      if (quoteInterval) clearInterval(quoteInterval);
+
+      quoteInterval = setInterval(() => {
+        quotes[currentQuote].classList.remove('active');
+        currentQuote = (currentQuote + 1) % quotes.length;
+        quotes[currentQuote].classList.add('active');
+      }, 3000);
+    }
+
+    // Typewriter effect for scene 4
+    function startTypewriter() {
+      const reasons = [
+        "Your smile lights up my entire world... 😊",
+        "The way you laugh at my terrible jokes... 😂",
+        "How you make even boring days exciting... ✨",
+        "Your kindness that knows no bounds... 💗",
+        "Simply because you're YOU... and that's everything. 💕"
+      ];
+
+      const textElement = document.getElementById('typewriter-text');
+      let reasonIndex = 0;
+      let charIndex = 0;
+
+      function type() {
+        if (reasonIndex < reasons.length) {
+          if (charIndex < reasons[reasonIndex].length) {
+            textElement.innerHTML = (reasonIndex > 0 ? reasons.slice(0, reasonIndex).join('<br>') + '<br>' : '') +
+                                   reasons[reasonIndex].substring(0, charIndex + 1) +
+                                   '<span class="typewriter"></span>';
+            charIndex++;
+            typewriterTimeout = setTimeout(type, 50);
+          } else {
+            charIndex = 0;
+            reasonIndex++;
+            if (reasonIndex < reasons.length) {
+              typewriterTimeout = setTimeout(type, 500);
+            } else {
+              textElement.innerHTML = reasons.join('<br>');
+            }
+          }
+        }
+      }
+
+      textElement.innerHTML = '';
+      type();
+    }
+
+    // Sparkle effect on button click
+    function createSparkleEffect() {
+      const sparkles = ['✨', '💫', '⭐', '🌟'];
+      for (let i = 0; i < 8; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+        sparkle.style.left = (Math.random() * 100) + 'vw';
+        sparkle.style.top = (Math.random() * 100) + 'vh';
+        sparkle.style.fontSize = (20 + Math.random() * 30) + 'px';
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 600);
+      }
+    }
+
+    // Dodge button
+    let dodgeCount = 0;
+    function dodgeButton(btn) {
+      dodgeCount++;
+      const maxX = window.innerWidth - btn.offsetWidth - 50;
+      const maxY = window.innerHeight - btn.offsetHeight - 100;
+
+      btn.style.position = 'fixed';
+      btn.style.left = Math.random() * maxX + 'px';
+      btn.style.top = Math.random() * maxY + 'px';
+      btn.style.transition = 'all 0.2s ease';
+
+      if (dodgeCount > 3) {
+        btn.textContent = "Can't catch me! 😜";
+      }
+      if (dodgeCount > 6) {
+        btn.textContent = "Just say YES! 💕";
+        btn.style.fontSize = '0.8rem';
+      }
+      if (dodgeCount > 10) {
+        btn.style.display = 'none';
+      }
+    }
+
+    function tryAgain() {
+      // This shouldn't normally be reached due to dodging
+      dodgeButton(document.getElementById('noBtn'));
+    }
+
+    // Say Yes!
+    function sayYes() {
+      createCelebration();
+      setTimeout(() => {
+        document.getElementById('successMessage').classList.add('active');
+      }, 1500);
+      document.title = "She Said YES! 💖";
+    }
+
+    // Celebration effect
+    function createCelebration() {
+      const container = document.getElementById('celebration');
+      container.classList.add('active');
+
+      const colors = ['#e63946', '#ff6b6b', '#ffd700', '#ff69b4', '#ff1493', '#ffb5c2'];
+      const shapes = ['💖', '💕', '✨', '💗', '🎉', '💝', '🌹', '⭐'];
+
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.fontSize = (15 + Math.random() * 25) + 'px';
+          confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+          container.appendChild(confetti);
+
+          setTimeout(() => confetti.remove(), 4000);
+        }, i * 30);
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      createStars();
+      createFloatingHearts();
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
+          if (currentScene < totalScenes) {
+            nextScene();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
